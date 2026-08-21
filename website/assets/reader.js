@@ -23,7 +23,7 @@ const LANGUAGE_NAMES = {
 
 const I18N = {
   ja: {
-    skipContent: "本文へ移動", mainNavigation: "メインナビゲーション", latestNav: "最新記事", categoriesNav: "ジャンル", creatorNav: "つくった人 ↗",
+    skipContent: "本文へ移動", mainNavigation: "メインナビゲーション", menu: "メニュー", closeMenu: "閉じる", latestNav: "最新記事", categoriesNav: "ジャンル", creatorNav: "つくった人 ↗",
     culture: "文化", economy: "経済", engineering: "工学", politics: "政治", science: "理学", scienceEconomy: "理学 / 経済",
     articleTitle: "雄武町の「金脈発見」は新たな金山につながるか", articleDeck: "世界の金市場、日本の地質、開発条件から考える。いま分かっていることと、まだ分からないことを切り分けます。", articleSubtitle: "世界の金市場、日本の地質、開発条件から考える",
     readArticle: "記事を読む", readTime: "約14分", byline: "文 / kizi編集部", updated: "最終更新 2026.08.22", latestTitle: "いま、読む記事。",
@@ -33,7 +33,7 @@ const I18N = {
     settings: "閲覧設定", close: "閉じる", display: "表示", language: "言語", languageNote: "初回はブラウザの言語を自動で選びます。", uiScale: "サイト全体の大きさ", controlScale: "ボタンの大きさ", articleReading: "記事本文", articleFont: "本文フォント", articleScale: "本文の文字サイズ", articleBold: "本文を太文字にする", theme: "テーマ", system: "ブラウザに従う", light: "ホワイト", dark: "ダーク", mincho: "明朝", gothic: "ゴシック", serif: "欧文セリフ", sans: "欧文サンセリフ", favorites: "お気に入り", noFavorites: "お気に入りの記事はまだありません。", removeFavorite: "お気に入りから削除", reset: "表示設定を初期値に戻す", settingsOpen: "閲覧設定を開く", favoriteAdd: "お気に入りに追加", favoriteRemove: "お気に入りから削除", loadingTranslation: "翻訳を読み込んでいます…", translationError: "翻訳を読み込めなかったため、日本語の本文を表示しています。"
   },
   en: {
-    skipContent: "Skip to content", mainNavigation: "Main navigation", latestNav: "Latest", categoriesNav: "Categories", creatorNav: "Creator ↗",
+    skipContent: "Skip to content", mainNavigation: "Main navigation", menu: "Menu", closeMenu: "Close", latestNav: "Latest", categoriesNav: "Categories", creatorNav: "Creator ↗",
     culture: "Culture", economy: "Economy", engineering: "Engineering", politics: "Politics", science: "Science", scienceEconomy: "Science / Economy",
     articleTitle: "Could Omu's ‘gold discovery’ become a new mine?", articleDeck: "A closer look at the global gold market, Japan's geology and the conditions for development—separating what is known from what remains uncertain.", articleSubtitle: "The global gold market, Japan's geology and development conditions",
     readArticle: "Read the article", readTime: "About 14 min", byline: "By kizi Editorial", updated: "Updated Aug 22, 2026", latestTitle: "Read now.",
@@ -43,7 +43,7 @@ const I18N = {
     settings: "Reading settings", close: "Close", display: "Display", language: "Language", languageNote: "Your browser language is selected on the first visit.", uiScale: "Overall site scale", controlScale: "Button size", articleReading: "Article text", articleFont: "Body font", articleScale: "Article text size", articleBold: "Use bold article text", theme: "Theme", system: "Follow browser", light: "White", dark: "Dark", mincho: "Japanese serif", gothic: "Japanese sans", serif: "Serif", sans: "Sans serif", favorites: "Favorites", noFavorites: "You have no favorite articles yet.", removeFavorite: "Remove from favorites", reset: "Reset display settings", settingsOpen: "Open reading settings", favoriteAdd: "Add to favorites", favoriteRemove: "Remove from favorites", loadingTranslation: "Loading translation…", translationError: "The translation could not be loaded, so the Japanese article is shown."
   },
   pt: {
-    skipContent: "Ir para o conteúdo", mainNavigation: "Navegação principal", latestNav: "Mais recente", categoriesNav: "Categorias", creatorNav: "Criador ↗",
+    skipContent: "Ir para o conteúdo", mainNavigation: "Navegação principal", menu: "Menu", closeMenu: "Fechar", latestNav: "Mais recente", categoriesNav: "Categorias", creatorNav: "Criador ↗",
     culture: "Cultura", economy: "Economia", engineering: "Engenharia", politics: "Política", science: "Ciências", scienceEconomy: "Ciências / Economia",
     articleTitle: "A ‘descoberta de ouro’ em Omu pode virar uma nova mina?", articleDeck: "Uma análise do mercado mundial de ouro, da geologia do Japão e das condições de desenvolvimento, separando o que sabemos do que ainda é incerto.", articleSubtitle: "Mercado mundial de ouro, geologia japonesa e condições de desenvolvimento",
     readArticle: "Ler o artigo", readTime: "Cerca de 14 min", byline: "Por kizi Editorial", updated: "Atualizado em 22 ago. 2026", latestTitle: "Para ler agora.",
@@ -53,7 +53,7 @@ const I18N = {
     settings: "Configurações de leitura", close: "Fechar", display: "Exibição", language: "Idioma", languageNote: "Na primeira visita, usamos o idioma do navegador.", uiScale: "Escala geral do site", controlScale: "Tamanho dos botões", articleReading: "Texto do artigo", articleFont: "Fonte do texto", articleScale: "Tamanho do texto", articleBold: "Usar texto em negrito", theme: "Tema", system: "Seguir o navegador", light: "Branco", dark: "Escuro", mincho: "Mincho", gothic: "Gótico", serif: "Serifada", sans: "Sem serifa", favorites: "Favoritos", noFavorites: "Ainda não há artigos favoritos.", removeFavorite: "Remover dos favoritos", reset: "Restaurar exibição", settingsOpen: "Abrir configurações de leitura", favoriteAdd: "Adicionar aos favoritos", favoriteRemove: "Remover dos favoritos", loadingTranslation: "Carregando tradução…", translationError: "Não foi possível carregar a tradução; o artigo em japonês está sendo exibido."
   },
   de: {
-    skipContent: "Zum Inhalt", mainNavigation: "Hauptnavigation", latestNav: "Neuester Artikel", categoriesNav: "Kategorien", creatorNav: "Über den Macher ↗",
+    skipContent: "Zum Inhalt", mainNavigation: "Hauptnavigation", menu: "Menü", closeMenu: "Schließen", latestNav: "Neuester Artikel", categoriesNav: "Kategorien", creatorNav: "Über den Macher ↗",
     culture: "Kultur", economy: "Wirtschaft", engineering: "Ingenieurwesen", politics: "Politik", science: "Naturwissenschaft", scienceEconomy: "Naturwissenschaft / Wirtschaft",
     articleTitle: "Kann der ‚Goldfund‘ in Omu zu einer neuen Mine werden?", articleDeck: "Ein Blick auf den globalen Goldmarkt, Japans Geologie und die Bedingungen für eine Erschließung – getrennt nach Bekanntem und Ungewissem.", articleSubtitle: "Goldmarkt, Japans Geologie und Bedingungen für die Erschließung",
     readArticle: "Artikel lesen", readTime: "Etwa 14 Min.", byline: "Von der kizi-Redaktion", updated: "Aktualisiert am 22. Aug. 2026", latestTitle: "Jetzt lesen.",
@@ -63,7 +63,7 @@ const I18N = {
     settings: "Leseeinstellungen", close: "Schließen", display: "Darstellung", language: "Sprache", languageNote: "Beim ersten Besuch wird die Browsersprache verwendet.", uiScale: "Gesamtgröße der Website", controlScale: "Schaltflächengröße", articleReading: "Artikeltext", articleFont: "Textschrift", articleScale: "Textgröße", articleBold: "Artikeltext fett", theme: "Farbschema", system: "Browser folgen", light: "Weiß", dark: "Dunkel", mincho: "Mincho", gothic: "Gothic", serif: "Serifenschrift", sans: "Serifenlos", favorites: "Favoriten", noFavorites: "Noch keine Lieblingsartikel.", removeFavorite: "Aus Favoriten entfernen", reset: "Anzeige zurücksetzen", settingsOpen: "Leseeinstellungen öffnen", favoriteAdd: "Zu Favoriten hinzufügen", favoriteRemove: "Aus Favoriten entfernen", loadingTranslation: "Übersetzung wird geladen…", translationError: "Die Übersetzung konnte nicht geladen werden; der japanische Artikel wird angezeigt."
   },
   "zh-CN": {
-    skipContent: "跳转到正文", mainNavigation: "主导航", latestNav: "最新文章", categoriesNav: "分类", creatorNav: "创作者 ↗",
+    skipContent: "跳转到正文", mainNavigation: "主导航", menu: "菜单", closeMenu: "关闭", latestNav: "最新文章", categoriesNav: "分类", creatorNav: "创作者 ↗",
     culture: "文化", economy: "经济", engineering: "工程", politics: "政治", science: "理学", scienceEconomy: "理学 / 经济",
     articleTitle: "雄武町的“金矿发现”会成为一座新矿山吗？", articleDeck: "从全球黄金市场、日本地质与开发条件出发，区分目前已知的事实与仍待确认的问题。", articleSubtitle: "从全球黄金市场、日本地质与开发条件来分析",
     readArticle: "阅读文章", readTime: "约14分钟", byline: "文 / kizi编辑部", updated: "更新于2026年8月22日", latestTitle: "现在，读这篇。",
@@ -73,7 +73,7 @@ const I18N = {
     settings: "阅读设置", close: "关闭", display: "显示", language: "语言", languageNote: "首次访问时会自动选择浏览器语言。", uiScale: "网站整体大小", controlScale: "按钮大小", articleReading: "文章正文", articleFont: "正文字体", articleScale: "正文字号", articleBold: "使用粗体正文", theme: "主题", system: "跟随浏览器", light: "白色", dark: "深色", mincho: "明朝体", gothic: "黑体", serif: "衬线体", sans: "无衬线体", favorites: "收藏", noFavorites: "尚未收藏文章。", removeFavorite: "取消收藏", reset: "恢复显示默认值", settingsOpen: "打开阅读设置", favoriteAdd: "加入收藏", favoriteRemove: "取消收藏", loadingTranslation: "正在加载翻译…", translationError: "无法加载翻译，现显示日文原文。"
   },
   ar: {
-    skipContent: "الانتقال إلى المحتوى", mainNavigation: "التنقل الرئيسي", latestNav: "الأحدث", categoriesNav: "التصنيفات", creatorNav: "صانع الموقع ↗",
+    skipContent: "الانتقال إلى المحتوى", mainNavigation: "التنقل الرئيسي", menu: "القائمة", closeMenu: "إغلاق", latestNav: "الأحدث", categoriesNav: "التصنيفات", creatorNav: "صانع الموقع ↗",
     culture: "ثقافة", economy: "اقتصاد", engineering: "هندسة", politics: "سياسة", science: "علوم", scienceEconomy: "علوم / اقتصاد",
     articleTitle: "هل يمكن أن يتحول «اكتشاف الذهب» في أومو إلى منجم جديد؟", articleDeck: "قراءة في سوق الذهب العالمي وجيولوجيا اليابان وشروط التطوير، مع فصل الحقائق المعروفة عما لم يُحسم بعد.", articleSubtitle: "سوق الذهب العالمي وجيولوجيا اليابان وشروط التطوير",
     readArticle: "قراءة المقال", readTime: "نحو 14 دقيقة", byline: "تحرير kizi", updated: "آخر تحديث 22 أغسطس 2026", latestTitle: "مقال للقراءة الآن.",
@@ -172,10 +172,16 @@ function t(key) {
 function applyVisualSettings() {
   const root = document.documentElement;
   root.style.setProperty("--ui-scale", readerSettings.uiScale);
+  const adaptiveScale = innerWidth >= 2560 ? Math.min(1.25, innerWidth / 2560) : 1;
+  const siteScale = innerWidth <= 680
+    ? Math.min(1, Math.max(.9, readerSettings.uiScale))
+    : readerSettings.uiScale * adaptiveScale;
+  root.style.setProperty("--site-scale", String(siteScale));
   root.style.setProperty("--control-size", `${42 * readerSettings.controlScale}px`);
   root.style.setProperty("--control-field-size", `${44 * readerSettings.controlScale}px`);
   root.style.setProperty("--control-padding", `${16 * readerSettings.controlScale}px`);
-  root.style.setProperty("--article-scale", `${18 * readerSettings.articleScale}px`);
+  const articleBase = Math.min(22, Math.max(17, 16 + innerWidth * .0012));
+  root.style.setProperty("--article-scale", `${articleBase * readerSettings.articleScale}px`);
   root.style.setProperty("--article-font-family", FONT_STACKS[readerSettings.articleFont] || FONT_STACKS.mincho);
   root.style.setProperty("--article-weight", readerSettings.articleBold ? "650" : "400");
   const theme = readerSettings.themeMode === "system"
@@ -198,7 +204,15 @@ function updateTranslatedChrome() {
     element.setAttribute("aria-label", t(element.dataset.i18nAria));
   });
   document.querySelectorAll("[data-settings-open]").forEach((button) => button.setAttribute("aria-label", t("settingsOpen")));
-  document.querySelector("[data-menu-toggle]")?.setAttribute("aria-label", t("mainNavigation"));
+  const menuButton = document.querySelector("[data-menu-toggle]");
+  if (menuButton) {
+    menuButton.dataset.menuOpenText = t("menu");
+    menuButton.dataset.menuCloseText = t("closeMenu");
+    const menuOpen = menuButton.getAttribute("aria-expanded") === "true";
+    menuButton.querySelector("[data-menu-label]").textContent = menuOpen ? t("closeMenu") : t("menu");
+    menuButton.setAttribute("aria-label", menuOpen ? t("closeMenu") : t("menu"));
+  }
+  document.dispatchEvent(new CustomEvent("kizi:languagechange"));
   const isArticle = Boolean(document.querySelector("[data-article-body]"));
   document.title = isArticle ? `${t("articleTitle")} | kizi` : `kizi — ${t("footerStatement").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}`;
   const description = document.querySelector('meta[name="description"]');
@@ -417,6 +431,14 @@ function syncSystemTheme() {
   });
 }
 
+function syncAdaptiveLayout() {
+  let frame;
+  addEventListener("resize", () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(applyVisualSettings);
+  }, { passive: true });
+}
+
 async function initReader() {
   loadReaderFallback();
   try {
@@ -435,6 +457,7 @@ async function initReader() {
   createSettingsShell();
   initFavoriteButton();
   syncSystemTheme();
+  syncAdaptiveLayout();
   await applyLanguage();
 }
 

@@ -20,18 +20,26 @@ function initRandomImages() {
 function initMenu() {
   const button = document.querySelector("[data-menu-toggle]");
   const nav = document.querySelector("[data-main-nav]");
+  const backdrop = document.querySelector("[data-menu-backdrop]");
   if (!button || !nav) return;
 
-  button.addEventListener("click", () => {
-    const open = nav.classList.toggle("is-open");
+  const setMenuState = (open) => {
+    nav.classList.toggle("is-open", open);
+    backdrop?.classList.toggle("is-open", open);
     document.body.classList.toggle("menu-open", open);
     button.setAttribute("aria-expanded", String(open));
+    const label = button.querySelector("[data-menu-label]");
+    if (label) label.textContent = open ? (button.dataset.menuCloseText || "閉じる") : (button.dataset.menuOpenText || "メニュー");
+    button.setAttribute("aria-label", label?.textContent || "メニュー");
+  };
+
+  button.addEventListener("click", () => setMenuState(!nav.classList.contains("is-open")));
+  backdrop?.addEventListener("click", () => setMenuState(false));
+  nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenuState(false)));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("is-open")) setMenuState(false);
   });
-  nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-    nav.classList.remove("is-open");
-    document.body.classList.remove("menu-open");
-    button.setAttribute("aria-expanded", "false");
-  }));
+  document.addEventListener("kizi:languagechange", () => setMenuState(nav.classList.contains("is-open")));
 }
 
 function initReadingProgress() {
