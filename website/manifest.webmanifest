@@ -1,0 +1,13 @@
+{
+  "name": "kizi — 知るための、ニュース。",
+  "short_name": "kizi",
+  "description": "文化・経済・工学・政治・理学を背景から読み解く独立系ニュースサイト",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f2f0e9",
+  "theme_color": "#11120f",
+  "lang": "ja",
+  "icons": [
+    {"src": "/assets/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>kizi</title>
+    <link>https://kizi.pages.dev/</link>
+    <description>文化・経済・工学・政治・理学を、背景から丁寧に読み解く独立系ニュースサイト。</description>
+    <language>ja</language>
+    <lastBuildDate>Sat, 22 Aug 2026 00:00:00 +0900</lastBuildDate>
+    <atom:link href="https://kizi.pages.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>雄武町の「金脈発見」は新たな金山につながるか</title>
+      <link>https://kizi.pages.dev/articles/2026.8.19.1</link>
+      <guid isPermaLink="true">https://kizi.pages.dev/articles/2026.8.19.1</guid>
+      <pubDate>Wed, 19 Aug 2026 09:00:00 +0900</pubDate>
+      <category>理学</category>
+      <category>経済</category>
+      <description>世界の金市場、日本の地質、開発条件から、雄武の金銀鉱床の現在地を読み解く。</description>
+    </item>
+  </channel>
+</rss>
