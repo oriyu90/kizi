@@ -6,6 +6,7 @@ import { onRequest as serveCatalog } from "../functions/api/catalog.js";
 import { onRequest as serveFeed } from "../functions/feed.xml.js";
 import { onRequest as serveSitemap } from "../functions/sitemap.xml.js";
 import { authenticateGitHubAction } from "../functions/_lib/oidc.js";
+import { onRequest as serveR2Usage, summarizeR2Usage } from "../functions/api/r2-usage.js";
 
 class FakeR2Object {
   constructor(value) { this.value = value; }
@@ -161,6 +162,51 @@ test("rejects an OIDC token from a non-main ref", async () => {
   try {
     const request = new Request("https://kizi.pages.dev/api/sync/begin", { headers: { authorization: `Bearer ${fixture.token}` } });
     await assert.rejects(() => authenticateGitHubAction(request, "engineering", fixture.commit), /commit_is_not_current_action_sha/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("summarizes R2 storage and operation free-tier usage conservatively", () => {
+  const result = summarizeR2Usage({ data: { viewer: { accounts: [{
+    operations: [
+      { dimensions: { actionType: "PutObject" }, sum: { requests: 25 } },
+      { dimensions: { actionType: "GetObject" }, sum: { requests: 300 } },
+      { dimensions: { actionType: "DeleteObject" }, sum: { requests: 9 } }
+    ],
+    storage: [
+      { dimensions: { datetime: "2026-08-01T23:00:00Z", bucketName: "kizi-articles" }, max: { payloadSize: 1_000_000_000, metadataSize: 0 } },
+      { dimensions: { datetime: "2026-08-02T23:00:00Z", bucketName: "kizi-articles" }, max: { payloadSize: 2_000_000_000, metadataSize: 0 } },
+      { dimensions: { datetime: "2026-08-02T22:00:00Z", bucketName: "another-bucket" }, max: { payloadSize: 1_000_000_000, metadataSize: 0 } }
+    ]
+  }] } } }, { start: "2026-08-01T00:00:00.000Z", end: "2026-08-02T23:59:59.000Z" });
+  assert.equal(result.classA.used, 25);
+  assert.equal(result.classB.used, 300);
+  assert.equal(result.storage.used, 4 / 30);
+  assert.equal(result.storage.currentBytes, 3_000_000_000);
+  assert.equal(result.scope, "account");
+  assert.equal(result.estimatedChargeUsd, 0);
+});
+
+test("R2 usage API fails closed without exposing missing secrets", async () => {
+  const response = await serveR2Usage({ request: new Request("https://kizi.pages.dev/api/r2-usage"), env: {} });
+  assert.equal(response.status, 503);
+  const payload = await response.json();
+  assert.equal(payload.reason, "analytics_not_configured");
+  assert.equal(payload.included.classB, 10_000_000);
+});
+
+test("R2 usage API queries Analytics with a Pages Secret", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (_url, init) => {
+    assert.match(init.headers.authorization, /^Bearer /);
+    assert.doesNotMatch(init.body, /bucketName\s*:/);
+    return Response.json({ data: { viewer: { accounts: [{ operations: [], storage: [] }] } } });
+  };
+  try {
+    const response = await serveR2Usage({ request: new Request("https://kizi.pages.dev/api/r2-usage"), env: { CLOUDFLARE_ACCOUNT_ID: "account", CLOUDFLARE_ANALYTICS_TOKEN: "test-token" } });
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).available, true);
   } finally {
     globalThis.fetch = originalFetch;
   }
