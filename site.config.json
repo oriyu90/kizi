@@ -1,7 +1,23 @@
 {
-  "schemaVersion": 1,
-  "edition": "directory",
-  "name": "kizi directory",
+  "schemaVersion": 2,
+  "edition": "delivery",
+  "name": "kizi",
   "origin": "https://kizi.pages.dev",
-  "publishesArticles": false
+  "publishesArticles": true,
+  "articleSources": [
+    {
+      "edition": "engineering",
+      "repository": "oriyu90/kizi-kougaku"
+    },
+    {
+      "edition": "other",
+      "repository": "oriyu90/kizi-other"
+    }
+  ],
+  "delivery": {
+    "store": "cloudflare-r2",
+    "bucket": "kizi-articles",
+    "binding": "ARTICLES",
+    "syncAudience": "https://kizi.pages.dev/api/sync"
+  }
 }

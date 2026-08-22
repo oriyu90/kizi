@@ -1,0 +1,138 @@
+import {
+  ALLOWED_CATEGORIES,
+  ARTICLE_ID_PATTERN,
+  COMMIT_PATTERN,
+  DELIVERY_ORIGIN,
+  SHA256_PATTERN,
+  SOURCES
+} from "./constants.js";
+import { HttpError } from "./http.js";
+
+const encoder = new TextEncoder();
+
+export function requireBucket(env) {
+  if (!env.ARTICLES) throw new HttpError(503, "article_store_unavailable");
+  return env.ARTICLES;
+}
+
+export function validateEditionAndCommit(edition, commit) {
+  if (!SOURCES[edition]) throw new HttpError(400, "unknown_edition");
+  if (typeof commit !== "string" || !COMMIT_PATTERN.test(commit)) throw new HttpError(400, "invalid_commit");
+}
+
+function validateArticle(article, edition, seen) {
+  if (!article || typeof article !== "object" || !ARTICLE_ID_PATTERN.test(article.id || "")) throw new HttpError(400, "invalid_article_id");
+  if (seen.has(article.id)) throw new HttpError(400, "duplicate_article_id", article.id);
+  seen.add(article.id);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(article.date || "")) throw new HttpError(400, "invalid_article_date", article.id);
+  if (!Number.isInteger(article.order) || article.order < 1) throw new HttpError(400, "invalid_article_order", article.id);
+  if (!ALLOWED_CATEGORIES.has(article.category)) throw new HttpError(400, "invalid_article_category", article.id);
+  const secondary = Array.isArray(article.secondaryCategories) ? article.secondaryCategories : [];
+  if (secondary.some((category) => !ALLOWED_CATEGORIES.has(category))) throw new HttpError(400, "invalid_secondary_category", article.id);
+  const categories = [article.category, ...secondary];
+  if (edition === "engineering" && !categories.includes("engineering")) throw new HttpError(400, "engineering_category_required", article.id);
+  if (edition === "other" && categories.includes("engineering")) throw new HttpError(400, "engineering_category_forbidden", article.id);
+  if (typeof article.title !== "string" || !article.title.trim()) throw new HttpError(400, "article_title_required", article.id);
+  if (typeof article.description !== "string" || !article.description.trim()) throw new HttpError(400, "article_description_required", article.id);
+  if (!SHA256_PATTERN.test(article.artifactHash || "")) throw new HttpError(400, "invalid_artifact_hash", article.id);
+
+  return {
+    ...article,
+    secondaryCategories: secondary,
+    url: `/articles/${article.id}`,
+    edition,
+    artifactHash: article.artifactHash,
+    storageKey: `articles/${article.artifactHash}.html`
+  };
+}
+
+export function normalizeCatalog(catalog, edition, commit) {
+  if (!catalog || catalog.schemaVersion !== 1 || !Array.isArray(catalog.articles)) throw new HttpError(400, "unsupported_catalog");
+  if (!Array.isArray(catalog.categories) || !catalog.imagePools || typeof catalog.imagePools !== "object") throw new HttpError(400, "invalid_catalog_structure");
+  if (catalog.articles.length > 100000) throw new HttpError(413, "catalog_too_large");
+  const categoryIds = new Set(catalog.categories.map((category) => category?.id));
+  if (categoryIds.size !== ALLOWED_CATEGORIES.size || [...ALLOWED_CATEGORIES].some((category) => !categoryIds.has(category))) throw new HttpError(400, "invalid_catalog_categories");
+  for (const category of ALLOWED_CATEGORIES) {
+    const images = catalog.imagePools[category];
+    if (!Array.isArray(images) || images.length !== 4 || images.some((image) => typeof image !== "string" || !/^[a-z0-9-]+\.webp$/.test(image))) throw new HttpError(400, "invalid_image_pool", category);
+  }
+  const seen = new Set();
+  const articles = catalog.articles.map((article) => validateArticle(article, edition, seen));
+  return {
+    schemaVersion: 2,
+    edition,
+    source: { repository: SOURCES[edition].repository, commit },
+    categories: catalog.categories,
+    imagePools: catalog.imagePools,
+    articles
+  };
+}
+
+export async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256", encoder.encode(value));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+export function catalogKey(edition) {
+  return `catalogs/${edition}.json`;
+}
+
+export function stagingKey(edition, commit) {
+  return `staging/${edition}/${commit}/session.json`;
+}
+
+export function receiptPrefix(edition, commit) {
+  return `staging/${edition}/${commit}/receipts/`;
+}
+
+export async function readObjectJson(bucket, key) {
+  const object = await bucket.get(key);
+  if (!object) return null;
+  try {
+    return await object.json();
+  } catch {
+    throw new HttpError(500, "corrupt_delivery_object", key);
+  }
+}
+
+export async function putJson(bucket, key, value, cacheControl = "no-store") {
+  await bucket.put(key, JSON.stringify(value), {
+    httpMetadata: { contentType: "application/json; charset=utf-8", cacheControl }
+  });
+}
+
+export async function listReceiptIds(bucket, edition, commit) {
+  const ids = new Set();
+  let cursor;
+  do {
+    const page = await bucket.list({ prefix: receiptPrefix(edition, commit), cursor, limit: 1000 });
+    const receipts = await Promise.all(page.objects.map((object) => readObjectJson(bucket, object.key)));
+    for (const receipt of receipts) for (const id of receipt?.ids || []) ids.add(id);
+    cursor = page.truncated ? page.cursor : undefined;
+  } while (cursor);
+  return ids;
+}
+
+export async function readCatalog(bucket, edition) {
+  return readObjectJson(bucket, catalogKey(edition));
+}
+
+export async function readCombinedCatalog(bucket) {
+  const [engineering, other] = await Promise.all([readCatalog(bucket, "engineering"), readCatalog(bucket, "other")]);
+  const catalogs = [engineering, other].filter(Boolean);
+  const seen = new Set();
+  const articles = catalogs.flatMap((catalog) => catalog.articles).filter((article) => {
+    if (seen.has(article.id)) throw new HttpError(500, "duplicate_delivery_article", article.id);
+    seen.add(article.id);
+    return true;
+  }).sort((a, b) => b.date.localeCompare(a.date) || b.order - a.order);
+  const base = engineering || other;
+  return {
+    schemaVersion: 2,
+    origin: DELIVERY_ORIGIN,
+    categories: base?.categories || [],
+    imagePools: base?.imagePools || {},
+    sources: catalogs.map((catalog) => catalog.source),
+    articles
+  };
+}

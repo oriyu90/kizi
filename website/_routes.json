@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "include": [
+    "/api/*",
+    "/articles/*",
+    "/feed.xml",
+    "/sitemap.xml"
+  ],
+  "exclude": [
+    "/assets/*"
+  ]
+}

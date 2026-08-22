@@ -1,0 +1,14 @@
+{
+  "name": "kizi-delivery",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check-functions.mjs && node --check website/assets/app.js && node --check website/assets/reader.js && node --check website/assets/catalog.js && node --test",
+    "dev": "wrangler pages dev website --compatibility-date=2026-08-22",
+    "deploy": "wrangler pages deploy website --project-name=kizi"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260821.1",
+    "wrangler": "^4.125.0"
+  }
+}
