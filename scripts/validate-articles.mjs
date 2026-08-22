@@ -37,6 +37,8 @@ for (const article of manifest.articles) {
     const html = await readFile(articlePath, "utf8");
     if (!html.includes(`data-article-slug="${article.id}"`)) errors.push(`${article.id}: HTML内の記事IDが一致しません`);
     if (!html.includes(`https://kizi.pages.dev/articles/${article.id}`)) errors.push(`${article.id}: canonical URLが一致しません`);
+    if (!html.includes("data-favorite-toggle")) errors.push(`${article.id}: お気に入りボタンがありません`);
+    if (!html.includes("data-read-later-toggle")) errors.push(`${article.id}: あとで読むボタンがありません`);
     for (const language of requiredTranslations) {
       const marker = `data-article-translation="${language}"`;
       if (html.split(marker).length !== 2) errors.push(`${article.id}: ${language}翻訳は同じHTML内に1つ必要です`);

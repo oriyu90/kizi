@@ -11,10 +11,14 @@
   <meta name="theme-color" content="#11120f" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://kizi.pages.dev/">
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icons/kizi-192.png">
   <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="kizi">
   <link rel="alternate" type="application/rss+xml" title="kizi RSS" href="/feed.xml">
   <link rel="preload" href="/assets/images/science-2026-01.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="/assets/styles.css?v=8">
+  <link rel="stylesheet" href="/assets/styles.css?v=9">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="kizi">
   <meta property="og:locale" content="ja_JP">
@@ -67,6 +71,7 @@
     <a href="#categories" data-i18n="categoriesNav">ジャンル</a>
     <a href="https://studio-rizi.pages.dev/" target="_blank" rel="author noopener" data-i18n="creatorNav">つくった人 ↗</a>
     <a href="/favorites" data-i18n="favorites">お気に入り</a>
+    <a href="/read-later" data-i18n="readLater">あとで読む</a>
     <button class="nav-settings" type="button" data-settings-open data-i18n="settings">閲覧設定</button>
   </nav>
   <div class="nav-backdrop" aria-hidden="true" data-menu-backdrop></div>
@@ -79,7 +84,10 @@
           <div><a class="tag" href="#science" data-i18n="science">理学</a> <a class="tag" href="#economy" data-i18n="economy">経済</a></div>
           <h1 class="hero-title" id="featured-title" data-i18n="articleTitle">雄武町の「金脈発見」は新たな金山につながるか</h1>
           <p class="hero-deck" data-i18n="articleDeck">世界の金市場、日本の地質、開発条件から考える。いま分かっていることと、まだ分からないことを切り分けます。</p>
-          <a class="hero-link" href="/articles/2026.8.19.1"><span data-i18n="readArticle">記事を読む</span> <span aria-hidden="true">→</span></a>
+          <div class="hero-actions">
+            <button class="read-later-button hero-read-later" type="button" aria-pressed="false" data-read-later-toggle data-article-slug="2026.8.19.1" data-article-url="/articles/2026.8.19.1" data-article-title="雄武町の「金脈発見」は新たな金山につながるか" data-article-date="2026-08-19"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-3.8-5.5 3.8Z"/></svg><span data-read-later-label>あとで読む</span></button>
+            <a class="hero-link" href="/articles/2026.8.19.1"><span data-i18n="readArticle">記事を読む</span> <span aria-hidden="true">→</span></a>
+          </div>
         </div>
         <div class="hero-meta">
           <time datetime="2026-08-19">2026.08.19</time><span data-i18n="readTime">約14分</span><span data-i18n="byline">文 / kizi編集部</span>
@@ -130,7 +138,7 @@
     </div>
     <div class="footer-bottom"><span>© 2026 kizi</span><span>Independent news / Hiroshima, Japan</span></div>
   </footer>
-  <script src="/assets/app.js?v=6" defer></script>
-  <script src="/assets/reader.js?v=6" defer></script>
+  <script src="/assets/app.js?v=7" defer></script>
+  <script src="/assets/reader.js?v=8" defer></script>
 </body>
 </html>

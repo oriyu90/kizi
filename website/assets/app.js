@@ -62,6 +62,16 @@ function initReadingProgress() {
   if ("ResizeObserver" in window) new ResizeObserver(update).observe(article);
 }
 
+function initServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+  addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js", { scope: "/" }).catch((error) => {
+      console.warn("kizi service worker could not be registered", error);
+    });
+  });
+}
+
 initRandomImages();
 initMenu();
 initReadingProgress();
+initServiceWorker();

@@ -11,8 +11,12 @@
   <meta name="theme-color" content="#11120f" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://kizi.pages.dev/favorites">
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icons/kizi-192.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/assets/styles.css?v=8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="kizi">
+  <link rel="stylesheet" href="/assets/styles.css?v=9">
   <script>
     (() => {
       const mode = localStorage.getItem('kizi-theme-mode') || 'system';
@@ -38,6 +42,7 @@
     <a href="/#categories" data-i18n="categoriesNav">ジャンル</a>
     <a href="https://studio-rizi.pages.dev/" target="_blank" rel="author noopener" data-i18n="creatorNav">つくった人 ↗</a>
     <a href="/favorites" aria-current="page" data-i18n="favorites">お気に入り</a>
+    <a href="/read-later" data-i18n="readLater">あとで読む</a>
     <button class="nav-settings" type="button" data-settings-open data-i18n="settings">閲覧設定</button>
   </nav>
   <div class="nav-backdrop" aria-hidden="true" data-menu-backdrop></div>
@@ -61,7 +66,7 @@
     </div>
     <div class="footer-bottom"><span>© 2026 kizi</span><span>Independent news / Hiroshima, Japan</span></div>
   </footer>
-  <script src="/assets/app.js?v=6" defer></script>
-  <script src="/assets/reader.js?v=6" defer></script>
+  <script src="/assets/app.js?v=7" defer></script>
+  <script src="/assets/reader.js?v=8" defer></script>
 </body>
 </html>

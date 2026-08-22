@@ -1,5 +1,5 @@
 const KIZI_READER_DB = "kizi-reader";
-const KIZI_READER_VERSION = 1;
+const KIZI_READER_VERSION = 2;
 const DEFAULT_READER_SETTINGS = {
   key: "reader",
   settingsSchema: 2,
@@ -86,6 +86,17 @@ const I18N = {
   }
 };
 
+const EXTRA_I18N = {
+  ja: { readLater: "あとで読む", readLaterPageDeck: "あとで読みたい記事を、この端末に保存して一覧で確認できます。", noReadLater: "あとで読む記事はまだありません。", removeReadLater: "あとで読むから削除", readLaterAdd: "あとで読む", readLaterRemove: "あとで読むから削除", shareArticle: "この記事を共有", articleLink: "記事リンク", shareX: "Xで共有", shareEmail: "メールで共有" },
+  en: { readLater: "Read later", readLaterPageDeck: "Keep articles to read later on this device and find them all here.", noReadLater: "You have no articles to read later yet.", removeReadLater: "Remove from read later", readLaterAdd: "Read later", readLaterRemove: "Remove from read later", shareArticle: "Share this article", articleLink: "Article link", shareX: "Share on X", shareEmail: "Share by email" },
+  pt: { readLater: "Ler mais tarde", readLaterPageDeck: "Guarde neste dispositivo os artigos que deseja ler mais tarde.", noReadLater: "Ainda não há artigos para ler mais tarde.", removeReadLater: "Remover de ler mais tarde", readLaterAdd: "Ler mais tarde", readLaterRemove: "Remover de ler mais tarde", shareArticle: "Compartilhar este artigo", articleLink: "Link do artigo", shareX: "Compartilhar no X", shareEmail: "Compartilhar por e-mail" },
+  de: { readLater: "Später lesen", readLaterPageDeck: "Speichern Sie Artikel zum späteren Lesen auf diesem Gerät.", noReadLater: "Noch keine Artikel zum späteren Lesen.", removeReadLater: "Aus Später lesen entfernen", readLaterAdd: "Später lesen", readLaterRemove: "Aus Später lesen entfernen", shareArticle: "Artikel teilen", articleLink: "Artikellink", shareX: "Auf X teilen", shareEmail: "Per E-Mail teilen" },
+  "zh-CN": { readLater: "稍后阅读", readLaterPageDeck: "把想稍后阅读的文章保存在此设备上，并在这里统一查看。", noReadLater: "尚无稍后阅读的文章。", removeReadLater: "从稍后阅读中移除", readLaterAdd: "加入稍后阅读", readLaterRemove: "从稍后阅读中移除", shareArticle: "分享这篇文章", articleLink: "文章链接", shareX: "分享到X", shareEmail: "通过邮件分享" },
+  ar: { readLater: "للقراءة لاحقًا", readLaterPageDeck: "احفظ المقالات التي تريد قراءتها لاحقًا على هذا الجهاز.", noReadLater: "لا توجد مقالات للقراءة لاحقًا بعد.", removeReadLater: "إزالة من القراءة لاحقًا", readLaterAdd: "إضافة للقراءة لاحقًا", readLaterRemove: "إزالة من القراءة لاحقًا", shareArticle: "مشاركة هذا المقال", articleLink: "رابط المقال", shareX: "المشاركة على X", shareEmail: "المشاركة بالبريد" }
+};
+
+Object.entries(EXTRA_I18N).forEach(([language, messages]) => Object.assign(I18N[language], messages));
+
 const FONT_STACKS = {
   mincho: '"Yu Mincho", "Hiragino Mincho ProN", "Hiragino Mincho Pro", serif',
   gothic: '"Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif',
@@ -106,13 +117,19 @@ let readerDb;
 let readerSettings;
 let originalArticleHtml = null;
 let translationRequest = 0;
-let readerFallback = { settings: null, favorites: {} };
+let readerFallback = { settings: null, favorites: {}, readLater: {} };
 
 function loadReaderFallback() {
   try {
-    readerFallback = { ...readerFallback, ...JSON.parse(localStorage.getItem("kizi-reader-fallback") || "{}") };
+    const stored = JSON.parse(localStorage.getItem("kizi-reader-fallback") || "{}");
+    readerFallback = {
+      ...readerFallback,
+      ...stored,
+      favorites: { ...readerFallback.favorites, ...(stored.favorites || {}) },
+      readLater: { ...readerFallback.readLater, ...(stored.readLater || {}) }
+    };
   } catch (error) {
-    readerFallback = { settings: null, favorites: {} };
+    readerFallback = { settings: null, favorites: {}, readLater: {} };
   }
 }
 
@@ -138,6 +155,7 @@ function openReaderDb() {
       const db = request.result;
       if (!db.objectStoreNames.contains("settings")) db.createObjectStore("settings", { keyPath: "key" });
       if (!db.objectStoreNames.contains("favorites")) db.createObjectStore("favorites", { keyPath: "slug" });
+      if (!db.objectStoreNames.contains("readLater")) db.createObjectStore("readLater", { keyPath: "slug" });
     };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
@@ -172,6 +190,20 @@ const putFavorite = (favorite) => {
 const deleteFavorite = (slug) => {
   if (readerDb) return dbRequest("favorites", "readwrite", (store) => store.delete(slug));
   delete readerFallback.favorites[slug];
+  saveReaderFallback();
+  return Promise.resolve();
+};
+const getReadLaterItems = () => readerDb ? dbRequest("readLater", "readonly", (store) => store.getAll()) : Promise.resolve(Object.values(readerFallback.readLater));
+const getReadLaterItem = (slug) => readerDb ? dbRequest("readLater", "readonly", (store) => store.get(slug)) : Promise.resolve(readerFallback.readLater[slug]);
+const putReadLaterItem = (item) => {
+  if (readerDb) return dbRequest("readLater", "readwrite", (store) => store.put(item));
+  readerFallback.readLater[item.slug] = item;
+  saveReaderFallback();
+  return Promise.resolve(item);
+};
+const deleteReadLaterItem = (slug) => {
+  if (readerDb) return dbRequest("readLater", "readwrite", (store) => store.delete(slug));
+  delete readerFallback.readLater[slug];
   saveReaderFallback();
   return Promise.resolve();
 };
@@ -230,13 +262,60 @@ function updateTranslatedChrome() {
   document.dispatchEvent(new CustomEvent("kizi:languagechange"));
   const isArticle = Boolean(document.querySelector("[data-article-body]"));
   const isFavoritesPage = Boolean(document.querySelector("[data-favorites-page]"));
+  const isReadLaterPage = Boolean(document.querySelector("[data-read-later-page]"));
   document.title = isArticle
     ? `${t("articleTitle")} | kizi`
     : isFavoritesPage
       ? `${t("favorites")} | kizi`
+      : isReadLaterPage
+        ? `${t("readLater")} | kizi`
       : `kizi — ${t("footerStatement").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}`;
   const description = document.querySelector('meta[name="description"]');
-  if (description) description.content = isFavoritesPage ? t("favoritesPageDeck") : t("articleDeck");
+  if (description) description.content = isFavoritesPage
+    ? t("favoritesPageDeck")
+    : isReadLaterPage
+      ? t("readLaterPageDeck")
+      : t("articleDeck");
+}
+
+function articleDataFrom(button) {
+  return {
+    slug: button.dataset.articleSlug,
+    url: button.dataset.articleUrl,
+    title: button.dataset.articleTitle || t("articleTitle"),
+    date: button.dataset.articleDate,
+    savedAt: new Date().toISOString()
+  };
+}
+
+function escapeAttribute(value) {
+  return String(value || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function favoriteButtonMarkup(article) {
+  return `<button class="favorite-button" type="button" aria-pressed="false" data-favorite-toggle data-article-slug="${escapeAttribute(article.slug)}" data-article-url="${escapeAttribute(article.url)}" data-article-title="${escapeAttribute(article.title)}" data-article-date="${escapeAttribute(article.date)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><span data-favorite-label>${t("favoriteAdd")}</span></button>`;
+}
+
+function ensureArticleEndActions() {
+  const article = document.querySelector("[data-article-body]");
+  const source = document.querySelector("[data-favorite-toggle]");
+  const end = article?.querySelector(".article-end");
+  if (!article || !source || !end || end.querySelector("[data-article-end-actions]")) return;
+  const articleData = articleDataFrom(source);
+  const absoluteUrl = document.querySelector('link[rel="canonical"]')?.href || new URL(articleData.url, location.origin).href;
+  const shareText = `${t("articleTitle")} | kizi`;
+  const actions = document.createElement("div");
+  actions.className = "article-end-actions";
+  actions.dataset.articleEndActions = "";
+  actions.innerHTML = `
+    <div class="share-links" aria-label="${t("shareArticle")}">
+      <span>${t("shareArticle")}</span>
+      <a href="${absoluteUrl}">${t("articleLink")}</a>
+      <a href="https://twitter.com/intent/tweet?url=${encodeURIComponent(absoluteUrl)}&text=${encodeURIComponent(shareText)}" target="_blank" rel="noopener" aria-label="${t("shareX")}">X</a>
+      <a href="mailto:?subject=${encodeURIComponent(shareText)}&body=${encodeURIComponent(absoluteUrl)}" aria-label="${t("shareEmail")}">Email</a>
+    </div>
+    ${favoriteButtonMarkup(articleData)}`;
+  end.append(actions);
 }
 
 async function applyArticleLanguage() {
@@ -269,8 +348,11 @@ async function applyArticleLanguage() {
 async function applyLanguage() {
   updateTranslatedChrome();
   await applyArticleLanguage();
+  ensureArticleEndActions();
   await updateFavoriteState();
+  await updateReadLaterState();
   await renderFavorites();
+  await renderReadLater();
 }
 
 function scalePercent(value) {
@@ -294,43 +376,62 @@ function accentOptions() {
     </label>`).join("");
 }
 
-async function renderFavorites() {
-  const containers = [...document.querySelectorAll("[data-favorites-list]")];
+async function renderSavedArticles({ selector, items, removeDataset, removeLabel, emptyLabel }) {
+  const containers = [...document.querySelectorAll(selector)];
   if (!containers.length) return;
-  const favorites = (await getFavorites()) || [];
-  favorites.sort((a, b) => (b.savedAt || "").localeCompare(a.savedAt || ""));
-  const createCard = (favorite) => {
+  items.sort((a, b) => (b.savedAt || "").localeCompare(a.savedAt || ""));
+  const currentSlug = document.querySelector("[data-article-slug]")?.dataset.articleSlug;
+  const createCard = (item) => {
     const card = document.createElement("div");
     card.className = "favorite-card";
     const content = document.createElement("a");
     content.className = "favorite-card-content";
-    content.href = favorite.url;
-    const currentSlug = document.querySelector("[data-favorite-toggle]")?.dataset.articleSlug;
+    content.href = item.url;
     const title = document.createElement("span");
     title.className = "favorite-card-title";
-    title.textContent = favorite.slug === currentSlug ? t("articleTitle") : favorite.title;
+    title.textContent = item.slug === currentSlug ? t("articleTitle") : item.title;
     const date = document.createElement("time");
-    date.dateTime = favorite.date || "";
-    date.textContent = (favorite.date || "").replace(/-/g, ".");
+    date.dateTime = item.date || "";
+    date.textContent = (item.date || "").replace(/-/g, ".");
     content.append(title, date);
     const remove = document.createElement("button");
     remove.className = "favorite-remove";
     remove.type = "button";
-    remove.dataset.removeFavorite = favorite.slug;
-    remove.setAttribute("aria-label", t("removeFavorite"));
+    remove.dataset[removeDataset] = item.slug;
+    remove.setAttribute("aria-label", removeLabel);
     remove.textContent = "×";
     card.append(content, remove);
     return card;
   };
   containers.forEach((container) => {
-    if (!favorites.length) {
+    if (!items.length) {
       const empty = document.createElement("p");
       empty.className = "favorites-empty";
-      empty.textContent = t("noFavorites");
+      empty.textContent = emptyLabel;
       container.replaceChildren(empty);
       return;
     }
-    container.replaceChildren(...favorites.map(createCard));
+    container.replaceChildren(...items.map(createCard));
+  });
+}
+
+async function renderFavorites() {
+  await renderSavedArticles({
+    selector: "[data-favorites-list]",
+    items: (await getFavorites()) || [],
+    removeDataset: "removeFavorite",
+    removeLabel: t("removeFavorite"),
+    emptyLabel: t("noFavorites")
+  });
+}
+
+async function renderReadLater() {
+  await renderSavedArticles({
+    selector: "[data-read-later-list]",
+    items: (await getReadLaterItems()) || [],
+    removeDataset: "removeReadLater",
+    removeLabel: t("removeReadLater"),
+    emptyLabel: t("noReadLater")
   });
 }
 
@@ -355,9 +456,11 @@ async function renderSettingsPanel() {
         <label class="setting-check"><input data-setting="articleBold" type="checkbox"${readerSettings.articleBold ? " checked" : ""}><span>${t("articleBold")}</span></label>
       </section>
       <section class="settings-section"><h3>${t("favorites")}</h3><div class="favorites-list" data-favorites-list></div></section>
+      <section class="settings-section"><h3>${t("readLater")}</h3><div class="favorites-list" data-read-later-list></div></section>
       <section class="settings-section"><button class="text-button" type="button" data-reset-settings>${t("reset")}</button></section>
     </div>`;
   await renderFavorites();
+  await renderReadLater();
 }
 
 function closeSettings() {
@@ -396,6 +499,12 @@ function createSettingsShell() {
       await deleteFavorite(remove.dataset.removeFavorite);
       await renderFavorites();
       await updateFavoriteState();
+    }
+    const removeReadLater = event.target.closest("[data-remove-read-later]");
+    if (removeReadLater) {
+      await deleteReadLaterItem(removeReadLater.dataset.removeReadLater);
+      await renderReadLater();
+      await updateReadLaterState();
     }
     if (event.target.closest("[data-reset-settings]")) {
       readerSettings = { ...DEFAULT_READER_SETTINGS, language: detectReaderLanguage() };
@@ -444,47 +553,72 @@ function createSettingsShell() {
 }
 
 async function updateFavoriteState() {
-  const button = document.querySelector("[data-favorite-toggle]");
-  if (button) {
-    const active = Boolean(await getFavorite(button.dataset.articleSlug));
-    button.setAttribute("aria-pressed", String(active));
-    button.querySelector("[data-favorite-label]").textContent = active ? t("favoriteRemove") : t("favoriteAdd");
-  }
   const favorites = (await getFavorites()) || [];
   const slugs = new Set(favorites.map((favorite) => favorite.slug));
+  document.querySelectorAll("[data-favorite-toggle]").forEach((button) => {
+    const active = slugs.has(button.dataset.articleSlug);
+    button.setAttribute("aria-pressed", String(active));
+    const label = button.querySelector("[data-favorite-label]");
+    if (label) label.textContent = active ? t("favoriteRemove") : t("favoriteAdd");
+  });
   document.querySelectorAll("[data-favorite-indicator]").forEach((indicator) => indicator.classList.toggle("is-visible", slugs.has(indicator.dataset.favoriteIndicator)));
 }
 
-function initFavoriteButton() {
-  const button = document.querySelector("[data-favorite-toggle]");
-  if (!button) return;
-  button.addEventListener("click", async () => {
-    const existing = await getFavorite(button.dataset.articleSlug);
-    if (existing) {
-      await deleteFavorite(button.dataset.articleSlug);
-    } else {
-      await putFavorite({
-        slug: button.dataset.articleSlug,
-        url: button.dataset.articleUrl,
-        title: t("articleTitle"),
-        date: button.dataset.articleDate,
-        savedAt: new Date().toISOString()
-      });
-    }
-    await updateFavoriteState();
-    if (document.querySelector("[data-settings-panel].is-open")) await renderFavorites();
+async function updateReadLaterState() {
+  const items = (await getReadLaterItems()) || [];
+  const slugs = new Set(items.map((item) => item.slug));
+  document.querySelectorAll("[data-read-later-toggle]").forEach((button) => {
+    const active = slugs.has(button.dataset.articleSlug);
+    button.setAttribute("aria-pressed", String(active));
+    const label = button.querySelector("[data-read-later-label]");
+    if (label) label.textContent = active ? t("readLaterRemove") : t("readLaterAdd");
   });
 }
 
-function initFavoritesPage() {
-  const page = document.querySelector("[data-favorites-page]");
+function initSaveButtons() {
+  document.addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-favorite-toggle]");
+    if (button) {
+      const existing = await getFavorite(button.dataset.articleSlug);
+      if (existing) {
+        await deleteFavorite(button.dataset.articleSlug);
+      } else {
+        await putFavorite(articleDataFrom(button));
+      }
+      await updateFavoriteState();
+      await renderFavorites();
+      return;
+    }
+
+    const readLaterButton = event.target.closest("[data-read-later-toggle]");
+    if (!readLaterButton) return;
+    const existing = await getReadLaterItem(readLaterButton.dataset.articleSlug);
+    if (existing) {
+      await deleteReadLaterItem(readLaterButton.dataset.articleSlug);
+    } else {
+      await putReadLaterItem(articleDataFrom(readLaterButton));
+    }
+    await updateReadLaterState();
+    await renderReadLater();
+  });
+}
+
+function initLibraryPages() {
+  const page = document.querySelector("[data-favorites-page], [data-read-later-page]");
   if (!page) return;
   page.addEventListener("click", async (event) => {
     const remove = event.target.closest("[data-remove-favorite]");
-    if (!remove) return;
-    await deleteFavorite(remove.dataset.removeFavorite);
-    await renderFavorites();
-    await updateFavoriteState();
+    if (remove) {
+      await deleteFavorite(remove.dataset.removeFavorite);
+      await renderFavorites();
+      await updateFavoriteState();
+      return;
+    }
+    const removeReadLater = event.target.closest("[data-remove-read-later]");
+    if (!removeReadLater) return;
+    await deleteReadLaterItem(removeReadLater.dataset.removeReadLater);
+    await renderReadLater();
+    await updateReadLaterState();
   });
 }
 
@@ -524,8 +658,8 @@ async function initReader() {
   }
   applyVisualSettings();
   createSettingsShell();
-  initFavoriteButton();
-  initFavoritesPage();
+  initSaveButtons();
+  initLibraryPages();
   syncSystemTheme();
   syncAdaptiveLayout();
   await applyLanguage();
