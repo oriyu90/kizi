@@ -86,10 +86,10 @@ button { color: inherit; }
   display: flex; flex-direction: column; justify-content: flex-start; gap: 0;
   padding: clamp(104px, 10vh, 132px) clamp(28px, 4vw, 46px) 48px;
   border-left: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
-  background: color-mix(in srgb, var(--panel) 62%, transparent);
-  box-shadow: -24px 0 72px rgba(0, 0, 0, .13);
-  backdrop-filter: blur(28px) saturate(1.15);
-  -webkit-backdrop-filter: blur(28px) saturate(1.15);
+  background: color-mix(in srgb, var(--panel) 34%, transparent);
+  box-shadow: -18px 0 54px rgba(0, 0, 0, .09);
+  backdrop-filter: blur(10px) saturate(1.08);
+  -webkit-backdrop-filter: blur(10px) saturate(1.08);
   opacity: 0; visibility: hidden; pointer-events: none;
   transform: translateX(calc(100% + 28px));
   transition: transform .32s cubic-bezier(.22,.8,.24,1), opacity .22s ease, visibility .32s;
@@ -99,6 +99,7 @@ button { color: inherit; }
   display: block; padding: 18px 0; border-bottom: 1px solid var(--line);
   font-family: var(--serif); font-size: clamp(20px, 2.2vw, 28px); font-weight: 500;
   line-height: 1.4; text-decoration: none; position: relative;
+  text-shadow: 0 1px 12px var(--paper);
 }
 .main-nav a::after {
   content: ""; position: absolute; left: 0; right: 100%; bottom: -1px;
@@ -106,8 +107,8 @@ button { color: inherit; }
 }
 .main-nav a:hover::after, .main-nav a:focus-visible::after { right: 0; }
 .nav-backdrop {
-  position: fixed; inset: 0; z-index: 60; background: rgba(8, 9, 7, .18);
-  backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+  position: fixed; inset: 0; z-index: 60; background: rgba(8, 9, 7, .06);
+  backdrop-filter: blur(1.5px); -webkit-backdrop-filter: blur(1.5px);
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity .22s ease, visibility .22s;
 }
