@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#f4f2eb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#10100f" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://kizi.pages.dev/">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=2">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="kizi">
   <meta property="og:locale" content="ja_JP">
@@ -32,6 +32,8 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#edition-list">公開サイトの一覧へ移動</a>
+
   <header class="masthead">
     <a class="brand" href="/" aria-label="kizi ホーム">kizi<span>.</span></a>
     <p>Read beyond the headline</p>
@@ -44,24 +46,30 @@
       <p>kiziは、工学とそれ以外の2つの入口に分かれました。</p>
     </div>
 
-    <nav class="destinations" aria-label="kiziの公開サイト">
+    <nav class="destinations" id="edition-list" aria-label="kiziの公開サイト">
       <a class="destination destination-primary" href="https://kizi-kougaku.pages.dev/">
         <span class="index">01 / ENGINEERING</span>
-        <strong>kizi 工学</strong>
-        <span>技術、設計、実装を、周辺領域とのつながりまで読む。</span>
-        <i aria-hidden="true">↗</i>
+        <span class="destination-copy">
+          <strong>kizi 工学</strong>
+          <span>技術、設計、実装を、周辺領域とのつながりまで読む。</span>
+        </span>
+        <span class="destination-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="destination" href="https://kizi-other.pages.dev/">
         <span class="index">02 / NON-ENGINEERING</span>
-        <strong>kizi 非工学</strong>
-        <span>文化、経済、政治、理学を背景から読む。</span>
-        <i aria-hidden="true">↗</i>
+        <span class="destination-copy">
+          <strong>kizi 非工学</strong>
+          <span>文化、経済、政治、理学を背景から読む。</span>
+        </span>
+        <span class="destination-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="destination destination-studio" href="https://studio-rizi.pages.dev/">
         <span class="index">03 / CREATOR</span>
-        <strong>Studio Rizi</strong>
-        <span>Yuki Oritaのホームページ。</span>
-        <i aria-hidden="true">↗</i>
+        <span class="destination-copy">
+          <strong>Studio Rizi</strong>
+          <span>Yuki Oritaのホームページ。</span>
+        </span>
+        <span class="destination-arrow" aria-hidden="true">↗</span>
       </a>
     </nav>
   </main>
