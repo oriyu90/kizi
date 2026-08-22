@@ -151,7 +151,15 @@ function detectReaderLanguage() {
 function openReaderDb() {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(KIZI_READER_DB, KIZI_READER_VERSION);
-    let blocked = false;
+    let abandoned = false;
+    const abandon = (name, message) => {
+      if (abandoned) return;
+      abandoned = true;
+      const error = new Error(message);
+      error.name = name;
+      reject(error);
+    };
+    const timeout = setTimeout(() => abandon("TimeoutError", "IndexedDB open timed out"), 1500);
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains("settings")) db.createObjectStore("settings", { keyPath: "key" });
@@ -159,20 +167,22 @@ function openReaderDb() {
       if (!db.objectStoreNames.contains("readLater")) db.createObjectStore("readLater", { keyPath: "slug" });
     };
     request.onblocked = () => {
-      blocked = true;
-      const error = new Error("IndexedDB upgrade is blocked by another kizi tab");
-      error.name = "BlockedError";
-      reject(error);
+      clearTimeout(timeout);
+      abandon("BlockedError", "IndexedDB upgrade is blocked by another kizi tab");
     };
     request.onsuccess = () => {
-      if (blocked) {
+      clearTimeout(timeout);
+      if (abandoned) {
         request.result.close();
         return;
       }
       request.result.onversionchange = () => request.result.close();
       resolve(request.result);
     };
-    request.onerror = () => reject(request.error);
+    request.onerror = () => {
+      clearTimeout(timeout);
+      if (!abandoned) reject(request.error);
+    };
   });
 }
 
@@ -658,7 +668,7 @@ async function initReader() {
   try {
     readerDb = await openReaderDb();
   } catch (error) {
-    if (error.name !== "BlockedError") console.warn("kizi reader settings could not open IndexedDB", error);
+    if (!new Set(["BlockedError", "TimeoutError"]).has(error.name)) console.warn("kizi reader settings could not open IndexedDB", error);
   }
   const stored = await getSetting();
   readerSettings = stored ? { ...DEFAULT_READER_SETTINGS, ...stored } : {
