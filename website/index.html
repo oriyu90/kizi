@@ -67,5 +67,17 @@
   </main>
 
   <footer><span>© 2026 kizi</span><span>Hiroshima, Japan</span></footer>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then((registrations) => {
+        registrations.forEach((registration) => registration.unregister());
+      });
+    }
+    if ("caches" in window) {
+      caches.keys().then((names) => {
+        names.filter((name) => name.indexOf("kizi-") === 0).forEach((name) => caches.delete(name));
+      });
+    }
+  </script>
 </body>
 </html>
