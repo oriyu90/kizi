@@ -151,13 +151,27 @@ function detectReaderLanguage() {
 function openReaderDb() {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(KIZI_READER_DB, KIZI_READER_VERSION);
+    let blocked = false;
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains("settings")) db.createObjectStore("settings", { keyPath: "key" });
       if (!db.objectStoreNames.contains("favorites")) db.createObjectStore("favorites", { keyPath: "slug" });
       if (!db.objectStoreNames.contains("readLater")) db.createObjectStore("readLater", { keyPath: "slug" });
     };
-    request.onsuccess = () => resolve(request.result);
+    request.onblocked = () => {
+      blocked = true;
+      const error = new Error("IndexedDB upgrade is blocked by another kizi tab");
+      error.name = "BlockedError";
+      reject(error);
+    };
+    request.onsuccess = () => {
+      if (blocked) {
+        request.result.close();
+        return;
+      }
+      request.result.onversionchange = () => request.result.close();
+      resolve(request.result);
+    };
     request.onerror = () => reject(request.error);
   });
 }
@@ -644,7 +658,7 @@ async function initReader() {
   try {
     readerDb = await openReaderDb();
   } catch (error) {
-    console.warn("kizi reader settings could not open IndexedDB", error);
+    if (error.name !== "BlockedError") console.warn("kizi reader settings could not open IndexedDB", error);
   }
   const stored = await getSetting();
   readerSettings = stored ? { ...DEFAULT_READER_SETTINGS, ...stored } : {
