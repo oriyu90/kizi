@@ -35,6 +35,9 @@ function initMenu() {
 
   button.addEventListener("click", () => setMenuState(!nav.classList.contains("is-open")));
   backdrop?.addEventListener("click", () => setMenuState(false));
+  nav.addEventListener("click", (event) => {
+    if (!event.target.closest("a, .nav-settings")) setMenuState(false);
+  });
   nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenuState(false)));
   nav.querySelectorAll("[data-settings-open]").forEach((control) => control.addEventListener("click", () => setMenuState(false)));
   document.addEventListener("keydown", (event) => {
