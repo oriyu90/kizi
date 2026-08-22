@@ -59,7 +59,7 @@ function initReadingProgress() {
   update();
   addEventListener("scroll", update, { passive: true });
   addEventListener("resize", update);
-  new ResizeObserver(update).observe(article);
+  if ("ResizeObserver" in window) new ResizeObserver(update).observe(article);
 }
 
 initRandomImages();
