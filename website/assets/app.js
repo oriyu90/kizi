@@ -36,6 +36,7 @@ function initMenu() {
   button.addEventListener("click", () => setMenuState(!nav.classList.contains("is-open")));
   backdrop?.addEventListener("click", () => setMenuState(false));
   nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenuState(false)));
+  nav.querySelectorAll("[data-settings-open]").forEach((control) => control.addEventListener("click", () => setMenuState(false)));
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && nav.classList.contains("is-open")) setMenuState(false);
   });
@@ -48,14 +49,17 @@ function initReadingProgress() {
   if (!progress || !article) return;
 
   const update = () => {
-    const start = article.offsetTop;
-    const end = start + article.offsetHeight - window.innerHeight;
-    const value = Math.min(1, Math.max(0, (window.scrollY - start) / Math.max(1, end - start)));
+    const start = window.scrollY + article.getBoundingClientRect().top;
+    const end = start + article.scrollHeight - window.innerHeight;
+    const pageEnd = document.documentElement.scrollHeight - window.innerHeight;
+    const atPageEnd = window.scrollY >= pageEnd - 2;
+    const value = atPageEnd ? 1 : Math.min(1, Math.max(0, (window.scrollY - start) / Math.max(1, end - start)));
     progress.style.width = `${value * 100}%`;
   };
   update();
   addEventListener("scroll", update, { passive: true });
   addEventListener("resize", update);
+  new ResizeObserver(update).observe(article);
 }
 
 initRandomImages();
