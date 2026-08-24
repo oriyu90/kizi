@@ -9,6 +9,8 @@ import {
 import { HttpError } from "./http.js";
 
 const encoder = new TextEncoder();
+const TRANSLATION_LANGUAGES = ["en", "pt", "de", "zh-CN", "ar"];
+const TRANSLATED_ARTICLE_FIELDS = ["title", "subtitle", "description"];
 
 export function requireBucket(env) {
   if (!env.ARTICLES) throw new HttpError(503, "article_store_unavailable");
@@ -36,8 +38,39 @@ function validateArticle(article, edition, seen) {
   if (typeof article.description !== "string" || !article.description.trim()) throw new HttpError(400, "article_description_required", article.id);
   if (!SHA256_PATTERN.test(article.artifactHash || "")) throw new HttpError(400, "invalid_artifact_hash", article.id);
 
+  let translations;
+  if (article.translations !== undefined) {
+    if (!article.translations || typeof article.translations !== "object" || Array.isArray(article.translations)) {
+      throw new HttpError(400, "invalid_article_translations", article.id);
+    }
+    const languages = Object.keys(article.translations);
+    if (languages.length !== TRANSLATION_LANGUAGES.length || languages.some((language) => !TRANSLATION_LANGUAGES.includes(language))) {
+      throw new HttpError(400, "invalid_article_translation_languages", article.id);
+    }
+    translations = Object.fromEntries(TRANSLATION_LANGUAGES.map((language) => {
+      const translation = article.translations[language];
+      if (!translation || typeof translation !== "object" || Array.isArray(translation)) {
+        throw new HttpError(400, "invalid_article_translation", `${article.id}:${language}`);
+      }
+      const fields = Object.keys(translation);
+      if (fields.length !== TRANSLATED_ARTICLE_FIELDS.length || fields.some((field) => !TRANSLATED_ARTICLE_FIELDS.includes(field))) {
+        throw new HttpError(400, "invalid_article_translation_fields", `${article.id}:${language}`);
+      }
+      const normalized = {};
+      for (const field of TRANSLATED_ARTICLE_FIELDS) {
+        const value = translation[field];
+        if (typeof value !== "string" || !value.trim() || value.length > 1000) {
+          throw new HttpError(400, "invalid_article_translation_value", `${article.id}:${language}:${field}`);
+        }
+        normalized[field] = value.trim();
+      }
+      return [language, normalized];
+    }));
+  }
+
   return {
     ...article,
+    ...(translations ? { translations } : {}),
     secondaryCategories: secondary,
     url: `/articles/${article.id}`,
     edition,

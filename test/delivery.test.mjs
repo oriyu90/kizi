@@ -47,6 +47,22 @@ test("normalizes an engineering catalog into immutable delivery keys", () => {
   assert.equal(result.articles[0].url, "/articles/2026.8.19.1");
 });
 
+test("preserves complete localized article metadata", () => {
+  const translations = Object.fromEntries(["en", "pt", "de", "zh-CN", "ar"].map((language) => [language, {
+    title: `${language} title`, subtitle: `${language} subtitle`, description: `${language} description`
+  }]));
+  const result = normalizeCatalog({ ...baseCatalog, articles: [article({ translations })] }, "engineering", "b".repeat(40));
+  assert.deepEqual(result.articles[0].translations, translations);
+});
+
+test("rejects partial localized article metadata", () => {
+  const translations = { en: { title: "Title", subtitle: "Subtitle", description: "Description" } };
+  assert.throws(
+    () => normalizeCatalog({ ...baseCatalog, articles: [article({ translations })] }, "engineering", "b".repeat(40)),
+    /invalid_article_translation_languages/
+  );
+});
+
 test("rejects engineering articles from the other edition", () => {
   assert.throws(() => normalizeCatalog({ ...baseCatalog, articles: [article()] }, "other", "b".repeat(40)), /engineering_category_forbidden/);
 });
