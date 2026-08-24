@@ -1,12 +1,12 @@
-const CACHE_NAME = "kizi-unified-shell-v1";
+const CACHE_NAME = "kizi-unified-shell-v2";
 const CORE_ASSETS = [
   "/",
   "/favorites",
   "/read-later",
-  "/assets/styles.css?v=11",
+  "/assets/styles.css?v=12",
   "/assets/app.js?v=9",
-  "/assets/reader.js?v=11",
-  "/assets/catalog.js?v=1",
+  "/assets/reader.js?v=12",
+  "/assets/catalog.js?v=2",
   "/assets/icons/kizi-192.png",
   "/assets/icons/kizi-512.png",
   "/manifest.webmanifest"

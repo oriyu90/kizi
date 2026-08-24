@@ -87,12 +87,12 @@ const I18N = {
 };
 
 const EXTRA_I18N = {
-  ja: { readLater: "あとで読む", readLaterPageDeck: "あとで読みたい記事を、この端末に保存して一覧で確認できます。", noReadLater: "あとで読む記事はまだありません。", removeReadLater: "あとで読むから削除", readLaterAdd: "あとで読む", readLaterRemove: "あとで読むから削除", shareArticle: "この記事を共有", articleLink: "記事リンク", shareX: "Xで共有", shareEmail: "メールで共有" },
-  en: { readLater: "Read later", readLaterPageDeck: "Keep articles to read later on this device and find them all here.", noReadLater: "You have no articles to read later yet.", removeReadLater: "Remove from read later", readLaterAdd: "Read later", readLaterRemove: "Remove from read later", shareArticle: "Share this article", articleLink: "Article link", shareX: "Share on X", shareEmail: "Share by email" },
-  pt: { readLater: "Ler mais tarde", readLaterPageDeck: "Guarde neste dispositivo os artigos que deseja ler mais tarde.", noReadLater: "Ainda não há artigos para ler mais tarde.", removeReadLater: "Remover de ler mais tarde", readLaterAdd: "Ler mais tarde", readLaterRemove: "Remover de ler mais tarde", shareArticle: "Compartilhar este artigo", articleLink: "Link do artigo", shareX: "Compartilhar no X", shareEmail: "Compartilhar por e-mail" },
-  de: { readLater: "Später lesen", readLaterPageDeck: "Speichern Sie Artikel zum späteren Lesen auf diesem Gerät.", noReadLater: "Noch keine Artikel zum späteren Lesen.", removeReadLater: "Aus Später lesen entfernen", readLaterAdd: "Später lesen", readLaterRemove: "Aus Später lesen entfernen", shareArticle: "Artikel teilen", articleLink: "Artikellink", shareX: "Auf X teilen", shareEmail: "Per E-Mail teilen" },
-  "zh-CN": { readLater: "稍后阅读", readLaterPageDeck: "把想稍后阅读的文章保存在此设备上，并在这里统一查看。", noReadLater: "尚无稍后阅读的文章。", removeReadLater: "从稍后阅读中移除", readLaterAdd: "加入稍后阅读", readLaterRemove: "从稍后阅读中移除", shareArticle: "分享这篇文章", articleLink: "文章链接", shareX: "分享到X", shareEmail: "通过邮件分享" },
-  ar: { readLater: "للقراءة لاحقًا", readLaterPageDeck: "احفظ المقالات التي تريد قراءتها لاحقًا على هذا الجهاز.", noReadLater: "لا توجد مقالات للقراءة لاحقًا بعد.", removeReadLater: "إزالة من القراءة لاحقًا", readLaterAdd: "إضافة للقراءة لاحقًا", readLaterRemove: "إزالة من القراءة لاحقًا", shareArticle: "مشاركة هذا المقال", articleLink: "رابط المقال", shareX: "المشاركة على X", shareEmail: "المشاركة بالبريد" }
+  ja: { readLater: "あとで読む", readLaterPageDeck: "あとで読みたい記事を、この端末に保存して一覧で確認できます。", noReadLater: "あとで読む記事はまだありません。", removeReadLater: "あとで読むから削除", readLaterAdd: "あとで読む", readLaterRemove: "あとで読むから削除", shareArticle: "この記事を共有", articleLink: "記事リンク", shareX: "Xで共有", shareEmail: "メールで共有", brandHome: "kizi ホーム", footerNavigation: "フッターナビゲーション", breadcrumbs: "パンくずリスト", libraryEyebrow: "端末内のライブラリ", readLaterEyebrow: "読書キュー", footerLocation: "独立系ニュース / 広島、日本", readingMinutes: "約{minutes}分", byAuthor: "文 / {author}", editorialName: "kizi編集部", readArticleLabel: "{title}を読む", categoryImageAlt: "{category}ジャンルのイメージ", latestArticle: "最新記事", notFoundTitle: "このページは、<br>まだ記事になっていません。", backTop: "トップへ戻る" },
+  en: { readLater: "Read later", readLaterPageDeck: "Keep articles to read later on this device and find them all here.", noReadLater: "You have no articles to read later yet.", removeReadLater: "Remove from read later", readLaterAdd: "Read later", readLaterRemove: "Remove from read later", shareArticle: "Share this article", articleLink: "Article link", shareX: "Share on X", shareEmail: "Share by email", brandHome: "kizi home", footerNavigation: "Footer navigation", breadcrumbs: "Breadcrumbs", libraryEyebrow: "Your library", readLaterEyebrow: "Your reading queue", footerLocation: "Independent news / Hiroshima, Japan", readingMinutes: "About {minutes} min", byAuthor: "By {author}", editorialName: "kizi Editorial", readArticleLabel: "Read {title}", categoryImageAlt: "Image for the {category} category", latestArticle: "Latest article", notFoundTitle: "This page has not<br>become an article yet.", backTop: "Back to the top" },
+  pt: { readLater: "Ler mais tarde", readLaterPageDeck: "Guarde neste dispositivo os artigos que deseja ler mais tarde.", noReadLater: "Ainda não há artigos para ler mais tarde.", removeReadLater: "Remover de ler mais tarde", readLaterAdd: "Ler mais tarde", readLaterRemove: "Remover de ler mais tarde", shareArticle: "Compartilhar este artigo", articleLink: "Link do artigo", shareX: "Compartilhar no X", shareEmail: "Compartilhar por e-mail", brandHome: "Início do kizi", footerNavigation: "Navegação do rodapé", breadcrumbs: "Trilha de navegação", libraryEyebrow: "Sua biblioteca", readLaterEyebrow: "Sua fila de leitura", footerLocation: "Notícias independentes / Hiroshima, Japão", readingMinutes: "Cerca de {minutes} min", byAuthor: "Por {author}", editorialName: "Redação kizi", readArticleLabel: "Ler {title}", categoryImageAlt: "Imagem da categoria {category}", latestArticle: "Artigo mais recente", notFoundTitle: "Esta página ainda<br>não virou um artigo.", backTop: "Voltar ao início" },
+  de: { readLater: "Später lesen", readLaterPageDeck: "Speichern Sie Artikel zum späteren Lesen auf diesem Gerät.", noReadLater: "Noch keine Artikel zum späteren Lesen.", removeReadLater: "Aus Später lesen entfernen", readLaterAdd: "Später lesen", readLaterRemove: "Aus Später lesen entfernen", shareArticle: "Artikel teilen", articleLink: "Artikellink", shareX: "Auf X teilen", shareEmail: "Per E-Mail teilen", brandHome: "kizi-Startseite", footerNavigation: "Fußzeilennavigation", breadcrumbs: "Brotkrümelnavigation", libraryEyebrow: "Ihre Bibliothek", readLaterEyebrow: "Ihre Leseliste", footerLocation: "Unabhängige Nachrichten / Hiroshima, Japan", readingMinutes: "Etwa {minutes} Min.", byAuthor: "Von {author}", editorialName: "kizi-Redaktion", readArticleLabel: "{title} lesen", categoryImageAlt: "Bild zur Kategorie {category}", latestArticle: "Neuester Artikel", notFoundTitle: "Diese Seite ist noch<br>kein Artikel geworden.", backTop: "Zur Startseite" },
+  "zh-CN": { readLater: "稍后阅读", readLaterPageDeck: "把想稍后阅读的文章保存在此设备上，并在这里统一查看。", noReadLater: "尚无稍后阅读的文章。", removeReadLater: "从稍后阅读中移除", readLaterAdd: "加入稍后阅读", readLaterRemove: "从稍后阅读中移除", shareArticle: "分享这篇文章", articleLink: "文章链接", shareX: "分享到X", shareEmail: "通过邮件分享", brandHome: "kizi首页", footerNavigation: "页脚导航", breadcrumbs: "面包屑导航", libraryEyebrow: "你的收藏库", readLaterEyebrow: "你的阅读队列", footerLocation: "独立新闻 / 日本广岛", readingMinutes: "约{minutes}分钟", byAuthor: "文 / {author}", editorialName: "kizi编辑部", readArticleLabel: "阅读《{title}》", categoryImageAlt: "{category}分类图片", latestArticle: "最新文章", notFoundTitle: "这个页面<br>还没有成为文章。", backTop: "返回首页" },
+  ar: { readLater: "للقراءة لاحقًا", readLaterPageDeck: "احفظ المقالات التي تريد قراءتها لاحقًا على هذا الجهاز.", noReadLater: "لا توجد مقالات للقراءة لاحقًا بعد.", removeReadLater: "إزالة من القراءة لاحقًا", readLaterAdd: "إضافة للقراءة لاحقًا", readLaterRemove: "إزالة من القراءة لاحقًا", shareArticle: "مشاركة هذا المقال", articleLink: "رابط المقال", shareX: "المشاركة على X", shareEmail: "المشاركة بالبريد", brandHome: "صفحة kizi الرئيسية", footerNavigation: "تنقل التذييل", breadcrumbs: "مسار التنقل", libraryEyebrow: "مكتبتك", readLaterEyebrow: "قائمة القراءة", footerLocation: "أخبار مستقلة / هيروشيما، اليابان", readingMinutes: "نحو {minutes} دقيقة", byAuthor: "بقلم {author}", editorialName: "هيئة تحرير kizi", readArticleLabel: "قراءة {title}", categoryImageAlt: "صورة لفئة {category}", latestArticle: "أحدث مقال", notFoundTitle: "هذه الصفحة لم تصبح<br>مقالًا بعد.", backTop: "العودة إلى الرئيسية" }
 };
 
 Object.entries(EXTRA_I18N).forEach(([language, messages]) => Object.assign(I18N[language], messages));
@@ -236,6 +236,42 @@ function t(key) {
   return I18N[readerSettings?.language]?.[key] || I18N.ja[key] || key;
 }
 
+function currentLanguage() {
+  return readerSettings?.language || detectReaderLanguage();
+}
+
+function message(key, values = {}) {
+  return Object.entries(values).reduce(
+    (output, [name, value]) => output.split(`{${name}}`).join(String(value)),
+    t(key)
+  );
+}
+
+function localizedAuthor(author) {
+  return author === "kizi編集部" ? t("editorialName") : author;
+}
+
+function localizedArticle(article) {
+  const translated = article?.translations?.[currentLanguage()];
+  return translated && typeof translated === "object" ? { ...article, ...translated } : article;
+}
+
+function formatReadingMinutes(minutes) {
+  const formatted = new Intl.NumberFormat(currentLanguage()).format(Number(minutes) || 0);
+  return message("readingMinutes", { minutes: formatted });
+}
+
+window.KiziLocale = {
+  t,
+  message,
+  language: currentLanguage,
+  categoryName: (category) => t(category),
+  localizedArticle,
+  authorName: localizedAuthor,
+  readingMinutes: formatReadingMinutes,
+  byline: (author) => message("byAuthor", { author: localizedAuthor(author) })
+};
+
 function applyVisualSettings() {
   const root = document.documentElement;
   root.style.setProperty("--ui-scale", readerSettings.uiScale);
@@ -275,31 +311,52 @@ function updateTranslatedChrome() {
     element.setAttribute("aria-label", t(element.dataset.i18nAria));
   });
   document.querySelectorAll("[data-settings-open]").forEach((button) => button.setAttribute("aria-label", t("settingsOpen")));
+  document.querySelector(".brand")?.setAttribute("aria-label", t("brandHome"));
+  document.querySelectorAll(".footer-links").forEach((footer) => footer.setAttribute("aria-label", t("footerNavigation")));
+  document.querySelector(".breadcrumbs")?.setAttribute("aria-label", t("breadcrumbs"));
+  document.querySelector(".article-aside")?.setAttribute("aria-label", t("contents"));
+  document.querySelectorAll(".favorite-indicator").forEach((indicator) => indicator.setAttribute("aria-label", t("favorites")));
+  const footerLocation = document.querySelector(".footer-bottom span:last-child");
+  if (footerLocation && !footerLocation.textContent.includes("©")) footerLocation.textContent = t("footerLocation");
+  const favoritesEyebrow = document.querySelector("[data-favorites-page] .favorites-hero .eyebrow");
+  if (favoritesEyebrow) favoritesEyebrow.textContent = t("libraryEyebrow");
+  const readLaterEyebrow = document.querySelector("[data-read-later-page] .favorites-hero .eyebrow");
+  if (readLaterEyebrow) readLaterEyebrow.textContent = t("readLaterEyebrow");
+  const coverImage = document.querySelector(".article-cover img[data-random-image]");
+  if (coverImage) coverImage.alt = message("categoryImageAlt", { category: t(coverImage.dataset.randomImage) });
   const menuButton = document.querySelector("[data-menu-toggle]");
   if (menuButton) {
     menuButton.dataset.menuOpenText = t("menu");
     menuButton.dataset.menuCloseText = t("closeMenu");
     const menuOpen = menuButton.getAttribute("aria-expanded") === "true";
-    menuButton.querySelector("[data-menu-label]").textContent = menuOpen ? t("closeMenu") : t("menu");
+    const menuLabel = menuButton.querySelector("[data-menu-label], .menu-label");
+    if (menuLabel) menuLabel.textContent = menuOpen ? t("closeMenu") : t("menu");
     menuButton.setAttribute("aria-label", menuOpen ? t("closeMenu") : t("menu"));
   }
   document.dispatchEvent(new CustomEvent("kizi:languagechange"));
   const isArticle = Boolean(document.querySelector("[data-article-body]"));
   const isFavoritesPage = Boolean(document.querySelector("[data-favorites-page]"));
   const isReadLaterPage = Boolean(document.querySelector("[data-read-later-page]"));
+  const isNotFoundPage = Boolean(document.querySelector("[data-not-found-page]"));
+  const visibleArticleTitle = document.querySelector(".article-title")?.textContent?.trim();
+  document.querySelectorAll("[data-article-slug]").forEach((element) => {
+    if (visibleArticleTitle) element.dataset.articleTitle = visibleArticleTitle;
+  });
   document.title = isArticle
-    ? `${t("articleTitle")} | kizi`
+    ? `${visibleArticleTitle || t("articleTitle")} | kizi`
     : isFavoritesPage
       ? `${t("favorites")} | kizi`
       : isReadLaterPage
         ? `${t("readLater")} | kizi`
-      : `kizi — ${t("footerStatement").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}`;
+        : isNotFoundPage
+          ? `404 | kizi`
+          : `kizi — ${t("footerStatement").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}`;
   const description = document.querySelector('meta[name="description"]');
-  if (description) description.content = isFavoritesPage
-    ? t("favoritesPageDeck")
-    : isReadLaterPage
-      ? t("readLaterPageDeck")
-      : t("articleDeck");
+  if (description) {
+    if (isFavoritesPage) description.content = t("favoritesPageDeck");
+    else if (isReadLaterPage) description.content = t("readLaterPageDeck");
+    else if (isArticle && document.querySelector('[data-i18n="articleTitle"]')) description.content = t("articleDeck");
+  }
 }
 
 function articleDataFrom(button) {
@@ -327,7 +384,7 @@ function ensureArticleEndActions() {
   if (!article || !source || !end || end.querySelector("[data-article-end-actions]")) return;
   const articleData = articleDataFrom(source);
   const absoluteUrl = document.querySelector('link[rel="canonical"]')?.href || new URL(articleData.url, location.origin).href;
-  const shareText = `${t("articleTitle")} | kizi`;
+  const shareText = `${document.querySelector(".article-title")?.textContent?.trim() || articleData.title} | kizi`;
   const actions = document.createElement("div");
   actions.className = "article-end-actions";
   actions.dataset.articleEndActions = "";
@@ -400,9 +457,27 @@ function accentOptions() {
     </label>`).join("");
 }
 
+let publicCatalogPromise;
+
+async function getPublicCatalogArticles() {
+  if (Array.isArray(window.KiziCatalog?.articles)) return window.KiziCatalog.articles;
+  if (!publicCatalogPromise) {
+    publicCatalogPromise = fetch("/api/catalog", { headers: { accept: "application/json" } })
+      .then((response) => response.ok ? response.json() : null)
+      .then((catalog) => {
+        if (catalog) window.KiziCatalog = catalog;
+        return Array.isArray(catalog?.articles) ? catalog.articles : [];
+      })
+      .catch(() => []);
+  }
+  return publicCatalogPromise;
+}
+
 async function renderSavedArticles({ selector, items, removeDataset, removeLabel, emptyLabel }) {
   const containers = [...document.querySelectorAll(selector)];
   if (!containers.length) return;
+  const catalogArticles = await getPublicCatalogArticles();
+  const localizedTitles = new Map(catalogArticles.map((article) => [article.id, localizedArticle(article)?.title]));
   items.sort((a, b) => (b.savedAt || "").localeCompare(a.savedAt || ""));
   const currentSlug = document.querySelector("[data-article-slug]")?.dataset.articleSlug;
   const createCard = (item) => {
@@ -413,7 +488,9 @@ async function renderSavedArticles({ selector, items, removeDataset, removeLabel
     content.href = item.url;
     const title = document.createElement("span");
     title.className = "favorite-card-title";
-    title.textContent = item.slug === currentSlug ? t("articleTitle") : item.title;
+    title.textContent = localizedTitles.get(item.slug) || (item.slug === currentSlug
+      ? (document.querySelector(".article-title")?.textContent?.trim() || item.title)
+      : item.title);
     const date = document.createElement("time");
     date.dateTime = item.date || "";
     date.textContent = (item.date || "").replace(/-/g, ".");

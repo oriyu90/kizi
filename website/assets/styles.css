@@ -95,8 +95,15 @@ button { color: inherit; }
   background: transparent; color: var(--ink); text-align: right;
   font-family: var(--serif); font-size: clamp(24px, 2.6vw, 34px); font-weight: 500;
   line-height: 1.4; text-decoration: none; position: relative; cursor: pointer;
-  text-shadow: 0 0 8px var(--paper), 0 0 18px var(--paper), 0 0 32px var(--paper);
+  isolation: isolate;
+  text-shadow: 0 0 10px var(--paper), 0 0 22px var(--paper), 0 0 42px var(--paper);
   transition: color .2s ease, transform .2s ease;
+}
+.main-nav a::before, .main-nav .nav-settings::before {
+  content: ""; position: absolute; inset: 12px -2px 12px 12px; z-index: -1;
+  border-radius: 999px; background: var(--paper); opacity: .62;
+  box-shadow: 0 0 16px 9px var(--paper);
+  pointer-events: none;
 }
 .main-nav a:hover, .main-nav a:focus-visible,
 .main-nav .nav-settings:hover, .main-nav .nav-settings:focus-visible { color: var(--accent); transform: translateX(-8px); }
@@ -507,8 +514,20 @@ button { color: inherit; }
   .settings-backdrop { background: rgba(0, 0, 0, .62); }
 }
 
-@media (max-height: 560px) {
-  .main-nav { justify-content: flex-start; overflow-y: auto; padding-top: 74px; }
+@media (max-height: 700px) and (min-aspect-ratio: 4 / 3) {
+  .main-nav, [dir="rtl"] .main-nav {
+    justify-content: flex-start; overflow-y: auto; overscroll-behavior: contain;
+    padding-top: max(54px, env(safe-area-inset-top));
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .main-nav a, .main-nav .nav-settings,
+  [dir="rtl"] .main-nav a, [dir="rtl"] .main-nav .nav-settings {
+    min-height: 0; padding-top: clamp(4px, 1.25vh, 8px); padding-bottom: clamp(4px, 1.25vh, 8px);
+    font-size: clamp(16px, 3.4vh, 22px); line-height: 1.16;
+  }
+  .main-nav a::before, .main-nav .nav-settings::before {
+    top: 4px; bottom: 4px;
+  }
 }
 
 @media (min-width: 1600px) and (min-aspect-ratio: 2 / 1) {
@@ -520,10 +539,13 @@ button { color: inherit; }
   :root { --side: clamp(64px, 3vw, 112px); --max: 1920px; }
   .site-header { min-height: 88px; }
   .brand { font-size: 48px; }
-  .main-nav { width: 440px; }
-  .main-nav a, .main-nav .nav-settings { font-size: 36px; }
   .article-aside h2 { font-size: 16px; }
   .toc a { font-size: 17px; }
+}
+
+@media (min-width: 2560px) and (min-height: 701px) {
+  .main-nav { width: 440px; }
+  .main-nav a, .main-nav .nav-settings { font-size: 36px; }
 }
 
 @media (min-width: 3840px) {
