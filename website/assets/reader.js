@@ -116,6 +116,8 @@ const ACCENT_PALETTES = {
 let readerDb;
 let readerSettings;
 let originalArticleHtml = null;
+let originalArticleMetadata = null;
+let articleCatalogPromise = null;
 let translationRequest = 0;
 let readerFallback = { settings: null, favorites: {}, readLater: {} };
 
@@ -256,6 +258,58 @@ function localizedArticle(article) {
   return translated && typeof translated === "object" ? { ...article, ...translated } : article;
 }
 
+async function currentCatalogArticle() {
+  const slug = document.querySelector("[data-article-slug]")?.dataset.articleSlug;
+  if (!slug) return null;
+  if (!articleCatalogPromise) {
+    articleCatalogPromise = (async () => {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 12_000);
+      try {
+        const response = await fetch("/api/catalog", { headers: { accept: "application/json" }, signal: controller.signal });
+        if (!response.ok) throw new Error(`catalog request failed: ${response.status}`);
+        const announced = Number(response.headers.get("content-length") || 0);
+        if (announced > 4 * 1024 * 1024) throw new Error("catalog response is too large");
+        const raw = await response.text();
+        if (new TextEncoder().encode(raw).byteLength > 4 * 1024 * 1024) throw new Error("catalog response is too large");
+        const catalog = JSON.parse(raw);
+        return Array.isArray(catalog?.articles) ? catalog.articles : [];
+      } catch (error) {
+        console.warn("Localized article metadata could not be loaded; using Japanese metadata", error);
+        return [];
+      } finally {
+        clearTimeout(timeout);
+      }
+    })();
+  }
+  return (await articleCatalogPromise).find((article) => article?.id === slug) || null;
+}
+
+async function applyArticleMetadata() {
+  const title = document.querySelector(".article-title");
+  const subtitle = document.querySelector(".article-subtitle");
+  const description = document.querySelector('meta[name="description"]');
+  if (!title || !subtitle) return;
+  if (!originalArticleMetadata) {
+    originalArticleMetadata = {
+      title: title.textContent?.trim() || "",
+      subtitle: subtitle.textContent?.trim() || "",
+      description: description?.content || ""
+    };
+  }
+  let visible = originalArticleMetadata;
+  if (currentLanguage() !== "ja") {
+    const article = await currentCatalogArticle();
+    const localized = localizedArticle(article);
+    if (localized?.title && localized?.subtitle && localized?.description) visible = localized;
+  }
+  title.textContent = visible.title;
+  subtitle.textContent = visible.subtitle;
+  if (description) description.content = visible.description;
+  document.querySelectorAll('[property="og:title"], [name="twitter:title"]').forEach((element) => element.content = visible.title);
+  document.querySelectorAll('[property="og:description"], [name="twitter:description"]').forEach((element) => element.content = visible.description);
+}
+
 function formatReadingMinutes(minutes) {
   const formatted = new Intl.NumberFormat(currentLanguage()).format(Number(minutes) || 0);
   return message("readingMinutes", { minutes: formatted });
@@ -302,6 +356,7 @@ function updateTranslatedChrome() {
   document.documentElement.lang = readerSettings.language;
   document.documentElement.dir = readerSettings.language === "ar" ? "rtl" : "ltr";
   document.querySelectorAll("[data-i18n]").forEach((element) => {
+    if (element.matches(".article-title, .article-subtitle")) return;
     element.textContent = t(element.dataset.i18n);
   });
   document.querySelectorAll("[data-i18n-html]").forEach((element) => {
@@ -355,7 +410,6 @@ function updateTranslatedChrome() {
   if (description) {
     if (isFavoritesPage) description.content = t("favoritesPageDeck");
     else if (isReadLaterPage) description.content = t("readLaterPageDeck");
-    else if (isArticle && document.querySelector('[data-i18n="articleTitle"]')) description.content = t("articleDeck");
   }
 }
 
@@ -427,6 +481,7 @@ async function applyArticleLanguage() {
 }
 
 async function applyLanguage() {
+  await applyArticleMetadata();
   updateTranslatedChrome();
   await applyArticleLanguage();
   ensureArticleEndActions();
