@@ -1,9 +1,9 @@
-const CACHE_NAME = "kizi-unified-shell-v8";
+const CACHE_NAME = "kizi-unified-shell-v9";
 const CORE_ASSETS = [
   "/",
   "/favorites",
   "/read-later",
-  "/assets/styles.css?v=18",
+  "/assets/styles.css?v=19",
   "/assets/app.js?v=10",
   "/assets/reader.js?v=19",
   "/assets/catalog.js?v=2",
