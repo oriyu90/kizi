@@ -1,11 +1,11 @@
-const CACHE_NAME = "kizi-unified-shell-v6";
+const CACHE_NAME = "kizi-unified-shell-v7";
 const CORE_ASSETS = [
   "/",
   "/favorites",
   "/read-later",
-  "/assets/styles.css?v=16",
-  "/assets/app.js?v=9",
-  "/assets/reader.js?v=17",
+  "/assets/styles.css?v=17",
+  "/assets/app.js?v=10",
+  "/assets/reader.js?v=18",
   "/assets/catalog.js?v=2",
   "/assets/icons/kizi-192.png",
   "/assets/icons/kizi-512.png",
@@ -13,7 +13,12 @@ const CORE_ASSETS = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting()));
+  // 1件でも失敗すると addAll 全体が失敗してSWが更新されなくなるため、個別に保存する
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => Promise.allSettled(CORE_ASSETS.map((asset) => cache.add(asset))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", (event) => {
@@ -31,13 +36,27 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: "no-store" })
         .then((response) => {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           return response;
         })
         .catch(async () => (await caches.match(request)) || caches.match("/"))
+    );
+    return;
+  }
+
+  // JS/CSSはネットワーク優先（旧版が端末に残り続けないようにする）。
+  // オフライン時のみキャッシュへフォールバックする。
+  if (/\.(?:js|css)$/.test(url.pathname)) {
+    event.respondWith(
+      fetch(request, { cache: "no-store" })
+        .then((response) => {
+          if (response.ok) caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));
+          return response;
+        })
+        .catch(() => caches.match(request))
     );
     return;
   }
