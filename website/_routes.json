@@ -4,7 +4,8 @@
     "/api/*",
     "/articles/*",
     "/feed.xml",
-    "/sitemap.xml"
+    "/sitemap.xml",
+    "/figure-assets/*"
   ],
   "exclude": [
     "/assets/*"

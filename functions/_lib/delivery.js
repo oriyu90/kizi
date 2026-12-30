@@ -11,6 +11,45 @@ import { HttpError } from "./http.js";
 const encoder = new TextEncoder();
 const TRANSLATION_LANGUAGES = ["en", "pt", "de", "zh-CN", "ar"];
 const TRANSLATED_ARTICLE_FIELDS = ["title", "subtitle", "description"];
+export const FIGURE_ASSET_CONTENT_TYPES = {
+  webp: "image/webp",
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  svg: "image/svg+xml"
+};
+export const FIGURE_ASSET_MAX_BYTES = 1024 * 1024;
+export const FIGURE_ASSETS_TOTAL_MAX_BYTES = 3 * 1024 * 1024;
+
+export function figureAssetKey(hash, ext) {
+  return `assets/${hash}.${ext}`;
+}
+
+// Validate the optional per-article figure asset declarations.
+// Assets are content-addressed; the bytes are verified on upload.
+export function validateFigureAssets(article) {
+  if (article.figures === undefined) return undefined;
+  if (!Array.isArray(article.figures) || article.figures.length > 12) {
+    throw new HttpError(400, "invalid_article_figures", article.id);
+  }
+  let total = 0;
+  const seen = new Set();
+  const figures = article.figures.map((figure) => {
+    if (!figure || typeof figure !== "object" || Array.isArray(figure)) throw new HttpError(400, "invalid_article_figure", article.id);
+    const { name, hash, ext, size, contentType } = figure;
+    if (typeof name !== "string" || !/^[a-z0-9][a-z0-9-]*\.(webp|png|jpg|jpeg|svg)$/.test(name)) throw new HttpError(400, "invalid_figure_name", article.id);
+    if (!SHA256_PATTERN.test(hash || "")) throw new HttpError(400, "invalid_figure_hash", article.id);
+    if (!FIGURE_ASSET_CONTENT_TYPES[ext] || !name.endsWith(`.${ext}`)) throw new HttpError(400, "invalid_figure_ext", article.id);
+    if (contentType !== FIGURE_ASSET_CONTENT_TYPES[ext]) throw new HttpError(400, "invalid_figure_content_type", article.id);
+    if (!Number.isInteger(size) || size < 1 || size > FIGURE_ASSET_MAX_BYTES) throw new HttpError(400, "invalid_figure_size", article.id);
+    if (seen.has(name)) throw new HttpError(400, "duplicate_figure_name", article.id);
+    seen.add(name);
+    total += size;
+    return { name, hash, ext, size, contentType };
+  });
+  if (total > FIGURE_ASSETS_TOTAL_MAX_BYTES) throw new HttpError(400, "figure_assets_too_large", article.id);
+  return figures;
+}
 
 export function requireBucket(env) {
   if (!env.ARTICLES) throw new HttpError(503, "article_store_unavailable");
@@ -68,9 +107,11 @@ function validateArticle(article, edition, seen) {
     }));
   }
 
+  const figures = validateFigureAssets(article);
   return {
     ...article,
     ...(translations ? { translations } : {}),
+    ...(figures ? { figures } : {}),
     secondaryCategories: secondary,
     url: `/articles/${article.id}`,
     edition,

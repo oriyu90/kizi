@@ -227,3 +227,25 @@ test("R2 usage API queries Analytics with a Pages Secret", async () => {
     globalThis.fetch = originalFetch;
   }
 });
+
+test("validates and preserves figure asset declarations", () => {
+  const figures = [{ name: "overview.webp", hash: "e".repeat(64), ext: "webp", size: 352450, contentType: "image/webp" }];
+  const result = normalizeCatalog({ ...baseCatalog, articles: [article({ figures })] }, "engineering", "b".repeat(40));
+  assert.deepEqual(result.articles[0].figures, figures);
+});
+
+test("rejects unsafe figure asset declarations", () => {
+  const bad = [
+    [{ name: "../secret.webp", hash: "e".repeat(64), ext: "webp", size: 10, contentType: "image/webp" }],
+    [{ name: "x.html", hash: "e".repeat(64), ext: "html", size: 10, contentType: "text/html" }],
+    [{ name: "x.webp", hash: "not-a-hash", ext: "webp", size: 10, contentType: "image/webp" }],
+    [{ name: "x.webp", hash: "e".repeat(64), ext: "webp", size: 2 * 1024 * 1024, contentType: "image/webp" }],
+    [{ name: "x.svg", hash: "e".repeat(64), ext: "svg", size: 10, contentType: "image/png" }]
+  ];
+  for (const figures of bad) {
+    assert.throws(
+      () => normalizeCatalog({ ...baseCatalog, articles: [article({ figures })] }, "engineering", "b".repeat(40)),
+      /invalid_|figure_assets_too_large/
+    );
+  }
+});

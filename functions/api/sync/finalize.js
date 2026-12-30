@@ -1,5 +1,5 @@
 import { authenticateGitHubAction } from "../../_lib/oidc.js";
-import { catalogKey, listReceiptIds, putJson, readCatalog, readObjectJson, requireBucket, stagingKey, validateEditionAndCommit } from "../../_lib/delivery.js";
+import { catalogKey, figureAssetKey, listReceiptIds, putJson, readCatalog, readObjectJson, requireBucket, stagingKey, validateEditionAndCommit } from "../../_lib/delivery.js";
 import { errorResponse, HttpError, json, methodNotAllowed, readJson } from "../../_lib/http.js";
 
 export async function onRequest(context) {
@@ -14,6 +14,14 @@ export async function onRequest(context) {
     const received = await listReceiptIds(bucket, payload.edition, payload.commit);
     const missing = session.uploadIds.filter((id) => !received.has(id));
     if (missing.length) throw new HttpError(409, "sync_articles_missing", missing.slice(0, 50));
+
+    for (const article of session.catalog.articles) {
+      for (const figure of article.figures || []) {
+        if (!(await bucket.head(figureAssetKey(figure.hash, figure.ext)))) {
+          throw new HttpError(409, "sync_figure_assets_missing", figure.hash);
+        }
+      }
+    }
 
     const oppositeEdition = payload.edition === "engineering" ? "other" : "engineering";
     const opposite = await readCatalog(bucket, oppositeEdition);
