@@ -22,7 +22,7 @@ export async function onRequest(context) {
     const headers = new Headers();
     object.writeHttpMetadata(headers);
     headers.set("content-type", "text/html; charset=utf-8");
-    headers.set("cache-control", "public, max-age=60, stale-while-revalidate=86400");
+    headers.set("cache-control", "public, max-age=0, must-revalidate");
     headers.set("etag", etag);
     headers.set("x-content-type-options", "nosniff");
     headers.set("content-security-policy", "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'");
